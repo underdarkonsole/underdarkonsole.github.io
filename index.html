@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>darKonsole | Leica LUX for Android (LUX Optic)</title>
+  <meta name="description" content="Official developer page, release links, and privacy policy for Leica LUX for Android (LUX Optic) by darKonsole.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101012;
+      --surface: #17171b;
+      --surface-alt: #1e1e24;
+      --text: #f3f1ec;
+      --muted: #b0aca2;
+      --border: #2c2c33;
+      --accent: #d9232e;
+      --accent-hover: #b81b25;
+      --accent-text: #ffffff;
+      --focus: #ff6b72;
+      --max-w: 960px;
+      --radius: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #edeae2;
+      --text: #151518;
+      --muted: #4f4d47;
+      --border: #d8d4ca;
+      --accent: #c41620;
+      --accent-hover: #9e1119;
+      --accent-text: #ffffff;
+      --focus: #9e1119;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a[href], button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      min-height: 44px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 58ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: var(--muted);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .theme-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Spec plate (optical lens barrel inspired metadata sheet) */
+    .spec-plate {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .spec-plate h2 {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-list {
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .spec-row dt {
+      color: var(--muted);
+    }
+
+    .spec-row dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .section-intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    /* Asymmetric feature list (2-column editorial rows, not uniform cards) */
+    .capability-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .capability-item {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .capability-item h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .capability-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Privacy Policy block */
+    .policy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .policy-box p,
+    .policy-box li {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .policy-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .inline-link {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 40px 0 36px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .capability-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .policy-box {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="#main">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>darKonsole</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <a href="#app">Leica LUX</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="https://underdarkosole.blogspot.com" rel="noopener noreferrer">Blog</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-pressed="false">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="app" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">ANDROID PHOTOGRAPHY / RUST + CAMERA2</p>
+          <h1 id="hero-heading">Leica LUX for Android (LUX Optic)</h1>
+          <p class="lead">
+            Independent Android camera project by darKonsole. Engineered in Rust with direct Camera2 multi-lens control, 3D LUT color science, optical lens simulations, RAW MFNR, and on-device Leica Frames.
+          </p>
+          <div class="actions">
+            <a class="btn-primary" href="https://github.com/underdarkonsole/RevEng-leica-lux/releases" rel="noopener noreferrer">Download Latest APK</a>
+            <a class="btn-secondary" href="https://underdarkosole.blogspot.com" rel="noopener noreferrer">Visit Official Blog</a>
+            <a class="btn-secondary" href="https://github.com/underdarkonsole/RevEng-leica-lux" rel="noopener noreferrer">View Releases Repo</a>
+          </div>
+        </div>
+
+        <aside class="spec-plate" aria-label="Application technical summary">
+          <h2>Release Specification</h2>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Package ID</dt>
+              <dd>com.luxoptic.camera</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Architecture</dt>
+              <dd>arm64-v8a</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Minimum OS</dt>
+              <dd>Android 8.0 (API 26)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Color Pipeline</dt>
+              <dd>21 Looks / 28 3D LUTs</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Aperture Lenses</dt>
+              <dd>13 Profiles (26-135mm)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>App-ads.txt</dt>
+              <dd><a class="inline-link" href="/app-ads.txt">/app-ads.txt</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section aria-labelledby="capabilities-heading">
+      <div class="wrap">
+        <h2 id="capabilities-heading">Core Capabilities</h2>
+        <p class="section-intro">
+          Built around local hardware processing so every photo is captured, graded, and saved directly on your phone.
+        </p>
+
+        <ul class="capability-list">
+          <li class="capability-item">
+            <h3>Color Science &amp; 3D LUTs</h3>
+            <p>21 Leica Looks (14 Color, 5 Monochrome with Yellow, Orange, Red, Green, and Blue filters, plus 2 dual-LUT Artist Looks) powered by 28 embedded 17x17x17 3D LUTs with per-Look remembered Intensity, Contrast, Grain, Bloom, and Halation.</p>
+          </li>
+          <li class="capability-item">
+            <h3>Optical Lens Simulation</h3>
+            <p>13 Aperture Mode focal profiles from 26mm to 135mm with variable f-stop depth-of-field bokeh, optical character, highlight bloom, and edge vignetting.</p>
+          </li>
+          <li class="capability-item">
+            <h3>Camera2 &amp; RAW MFNR</h3>
+            <p>Automatic UltraWide, Main, Telephoto, and Front lens discovery, 120Hz viewfinder preview, Hardware ISP full-resolution capture, and 4 to 6 frame RAW MFNR burst with Directional Hamilton-Adams demosaic and 10-bit DNG export.</p>
+          </li>
+          <li class="capability-item">
+            <h3>Frames, EXIF &amp; Gallery</h3>
+            <p>Orientation-aware Portrait and Landscape Leica Frames (White, Black, Clear, and 35mm Film), complete EXIF metadata injection, permanent storage in DCIM/Leica LUX, and an in-app Gallery with non-destructive Recompose.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-heading">
+      <div class="wrap">
+        <h2 id="privacy-heading">Privacy Policy</h2>
+        <p class="section-intro">
+          Applies to Leica LUX for Android (<code>com.luxoptic.camera</code>) published by darKonsole. Last updated: December 2026.
+        </p>
+
+        <div class="policy-box">
+          <div>
+            <h3>1. On-Device Photo Processing</h3>
+            <p>All camera preview rendering, 3D LUT color grading, RAW MFNR merging, Leica Frame composition, and EXIF writing run 100% locally on your Android device. Your photos and camera frames are never uploaded to darKonsole servers.</p>
+          </div>
+
+          <div>
+            <h3>2. Device Permissions</h3>
+            <ul>
+              <li><strong>Camera:</strong> Required to preview and capture photographs using the Android Camera2 API.</li>
+              <li><strong>Vibration:</strong> Used for optional haptic feedback on shutter and manual control dials.</li>
+              <li><strong>Network &amp; Advertising ID (Public Release):</strong> Required only to request and display non-intrusive advertisements provided by Start.io.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>3. Third-Party Advertising (Start.io)</h3>
+            <p>
+              The public distribution of Leica LUX integrates the Start.io SDK to support free development with non-intrusive placements (an About modal banner and an in-app gallery native card; splash and auto-interstitial popups are disabled). Start.io may collect device identifiers and diagnostic signals in accordance with the
+              <a class="inline-link" href="https://www.start.io/policy/privacy-policy/" rel="noopener noreferrer">Start.io Privacy Policy</a>.
+              Authorized seller records are published at <a class="inline-link" href="/app-ads.txt">underdarkonsole.github.io/app-ads.txt</a>.
+            </p>
+          </div>
+
+          <div id="contact">
+            <h3>4. Developer Contact</h3>
+            <p>
+              For support, bug reports, or privacy inquiries, contact darKonsole via email at
+              <a class="inline-link" href="mailto:underdarkonsole@gmail.com">underdarkonsole@gmail.com</a>
+              or visit the main website at
+              <a class="inline-link" href="https://underdarkosole.blogspot.com" rel="noopener noreferrer">underdarkosole.blogspot.com</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p style="margin:0;">&copy; 2026 darKonsole. Official developer hub for underdarkonsole.github.io.</p>
+      <div class="footer-links">
+        <a href="https://underdarkosole.blogspot.com" rel="noopener noreferrer">Blog</a>
+        <a href="https://github.com/underdarkonsole/RevEng-leica-lux" rel="noopener noreferrer">GitHub</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="mailto:underdarkonsole@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        var isLight = theme === "light";
+        btn.setAttribute("aria-pressed", String(isLight));
+        btn.textContent = isLight ? "Dark Mode" : "Light Mode";
+      }
+      try {
+        var saved = localStorage.getItem("dk_theme");
+        if (saved === "light" || saved === "dark") {
+          applyTheme(saved);
+        }
+      } catch (e) {}
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(next);
+        try { localStorage.setItem("dk_theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
